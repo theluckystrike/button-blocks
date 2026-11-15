@@ -1,0 +1,78 @@
+/* Styles for Button Blocks. Obsidian loads this file while the plugin is enabled. */
+.bb-wrap {
+	margin: var(--size-4-1) 0;
+}
+
+.bb-align-center {
+	text-align: center;
+}
+
+.bb-align-right {
+	text-align: right;
+}
+
+button.bb-button {
+	width: var(--bb-width, auto);
+	height: var(--bb-height, auto);
+	cursor: pointer;
+}
+
+.bb-inline .bb-button {
+	margin: 0 var(--size-2-1);
+	padding: var(--size-2-1) var(--size-4-2);
+}
+
+.bb-busy {
+	opacity: 0.6;
+}
+
+button.bb-button.bb-blue {
+	background-color: var(--color-blue);
+	color: var(--text-on-accent);
+}
+
+button.bb-button.bb-red {
+	background-color: var(--color-red);
+	color: var(--text-on-accent);
+}
+
+button.bb-button.bb-green {
+	background-color: var(--color-green);
+	color: var(--text-on-accent);
+}
+
+/* Dark text in light and dark themes: yellow is light in both. */
+button.bb-button.bb-yellow {
+	background-color: var(--color-yellow);
+	color: #1e1e1e;
+}
+
+button.bb-button.bb-purple {
+	background-color: var(--color-purple);
+	color: var(--text-on-accent);
+}
+
+button.bb-button.bb-orange {
+	background-color: var(--color-orange);
+	color: var(--text-on-accent);
+}
+
+button.bb-button.bb-gray {
+	background-color: var(--background-modifier-border);
+	color: var(--text-normal);
+}
+
+.bb-error {
+	display: inline-block;
+	padding: var(--size-2-1) var(--size-4-2);
+	border: 1px solid var(--text-error);
+	border-radius: var(--radius-s);
+	color: var(--text-error);
+	font-size: var(--font-ui-small);
+}
+
+.bb-check-list {
+	max-height: 60vh;
+	overflow-y: auto;
+	font-size: var(--font-ui-small);
+}

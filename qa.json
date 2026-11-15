@@ -1,0 +1,52 @@
+[
+	{
+		"feature": "buttons",
+		"caption": "Four Buttons blocks in Reading view, each with its own colour.",
+		"note": "Buttons.md",
+		"eval": "(async () => { const w=ms=>new Promise(r=>setTimeout(r,ms)); const l=app.workspace.getMostRecentLeaf(); await l.setViewState({type:'markdown',state:{file:l.view.file.path,mode:'preview'}}); await w(700); const b=()=>[...l.view.containerEl.querySelectorAll('.markdown-preview-view .bb-button')]; return b().length; })()"
+	},
+	{
+		"feature": "text",
+		"caption": "The green button added a task line at the end of the note.",
+		"note": "Buttons.md",
+		"eval": "(async () => { const w=ms=>new Promise(r=>setTimeout(r,ms)); const l=app.workspace.getMostRecentLeaf(); await l.setViewState({type:'markdown',state:{file:l.view.file.path,mode:'preview'}}); await w(700); const b=()=>[...l.view.containerEl.querySelectorAll('.markdown-preview-view .bb-button')]; b()[1].click(); await w(500); l.view.previewMode.rerender(true); await w(500); return b().length; })()"
+	},
+	{
+		"feature": "inline",
+		"caption": "Three inline buttons share one line, and a typo in an id shows an error chip.",
+		"note": "Inline.md",
+		"eval": "(async () => { const w=ms=>new Promise(r=>setTimeout(r,ms)); const l=app.workspace.getMostRecentLeaf(); await l.setViewState({type:'markdown',state:{file:l.view.file.path,mode:'preview'}}); await w(700); const b=()=>[...l.view.containerEl.querySelectorAll('.markdown-preview-view .bb-button')]; b()[0].click(); await w(500); l.view.previewMode.rerender(true); await w(700); return b().length; })()"
+	},
+	{
+		"feature": "errors",
+		"caption": "A javascript link is refused with a notice, and a broken block shows an error.",
+		"note": "Errors.md",
+		"eval": "(async () => { const w=ms=>new Promise(r=>setTimeout(r,ms)); const l=app.workspace.getMostRecentLeaf(); await l.setViewState({type:'markdown',state:{file:l.view.file.path,mode:'preview'}}); await w(700); const b=()=>[...l.view.containerEl.querySelectorAll('.markdown-preview-view .bb-button')]; b()[0].click(); await w(300); return b().length; })()"
+	},
+	{
+		"feature": "pro",
+		"caption": "Pro calculate and template buttons. The total and a filled meeting template went into the note.",
+		"note": "Pro.md",
+		"eval": "(async () => { const p=app.plugins.plugins['button-blocks']; p.pro.opts.http = async () => ({ status: 200, json: { data: { viewer: { login: 'demo-reader' }, user: { sponsorshipForViewerAsSponsor: { isActive: true, isOneTimePayment: false, tier: { name: '$5 a month', monthlyPriceInCents: 500 } } } } } }); app.secretStorage.setSecret('button-blocks-github-token', 'gho_' + '0'.repeat(36)); await p.pro.refreshNow(); if (!p.pro.isPro()) throw new Error('pro off'); const w=ms=>new Promise(r=>setTimeout(r,ms)); const l=app.workspace.getMostRecentLeaf(); await l.setViewState({type:'markdown',state:{file:l.view.file.path,mode:'preview'}}); await w(700); const b=()=>[...l.view.containerEl.querySelectorAll('.markdown-preview-view .bb-button')]; b()[0].click(); await w(500); b()[1].click(); await w(600); l.view.previewMode.rerender(true); await w(700); return b().length; })()",
+		"after": "(async () => { app.plugins.plugins['button-blocks'].pro.signOut(); return 'ok'; })()"
+	},
+	{
+		"feature": "button-blocks",
+		"caption": "A click on a text button adds a line, and the rest of the note stays the same.",
+		"frames": [
+			{
+				"note": "Inline.md",
+				"eval": "(async () => { const w=ms=>new Promise(r=>setTimeout(r,ms)); const l=app.workspace.getMostRecentLeaf(); await l.setViewState({type:'markdown',state:{file:l.view.file.path,mode:'preview'}}); await w(700); const b=()=>[...l.view.containerEl.querySelectorAll('.markdown-preview-view .bb-button')]; return b().length; })()",
+				"hold": 1400
+			},
+			{
+				"eval": "(async () => { const w=ms=>new Promise(r=>setTimeout(r,ms)); const l=app.workspace.getMostRecentLeaf(); await l.setViewState({type:'markdown',state:{file:l.view.file.path,mode:'preview'}}); await w(700); const b=()=>[...l.view.containerEl.querySelectorAll('.markdown-preview-view .bb-button')]; b()[0].click(); await w(500); l.view.previewMode.rerender(true); await w(600); return 1; })()",
+				"hold": 1200
+			},
+			{
+				"eval": "(async () => { const w=ms=>new Promise(r=>setTimeout(r,ms)); const l=app.workspace.getMostRecentLeaf(); await l.setViewState({type:'markdown',state:{file:l.view.file.path,mode:'preview'}}); await w(700); const b=()=>[...l.view.containerEl.querySelectorAll('.markdown-preview-view .bb-button')]; b()[2].click(); await w(500); l.view.previewMode.rerender(true); await w(600); return 2; })()",
+				"hold": 1800
+			}
+		]
+	}
+]

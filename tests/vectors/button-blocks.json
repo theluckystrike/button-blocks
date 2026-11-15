@@ -1,0 +1,113 @@
+{
+ "slug": "button-blocks",
+ "module": "button-blocks/src/parse",
+ "function": "parseType",
+ "note": "Each case names its function in fn. parseType is in src/parse.ts. safeLink, notePath and safeTemplatePath are in src/edit.ts. A name that starts with a number is the Free item of BRIEF.md that it checks.",
+ "cases": [
+  {
+   "name": "2 a command type",
+   "fn": "parseType",
+   "args": [
+    "command"
+   ],
+   "expected": {
+    "kind": "command"
+   }
+  },
+  {
+   "name": "3 a link type",
+   "fn": "parseType",
+   "args": [
+    "link"
+   ],
+   "expected": {
+    "kind": "link"
+   }
+  },
+  {
+   "name": "4 append text",
+   "fn": "parseType",
+   "args": [
+    "append text"
+   ],
+   "expected": {
+    "kind": "text",
+    "place": {
+     "kind": "append"
+    }
+   }
+  },
+  {
+   "name": "4 line(+2) text",
+   "fn": "parseType",
+   "args": [
+    "line(+2) text"
+   ],
+   "expected": {
+    "kind": "text",
+    "place": {
+     "kind": "line",
+     "n": 2,
+     "relative": true
+    }
+   }
+  },
+  {
+   "name": "9 note in a new tab, title with brackets",
+   "fn": "parseType",
+   "args": [
+    "note(Plan (draft), tab) text"
+   ],
+   "expected": {
+    "kind": "text",
+    "place": {
+     "kind": "note",
+     "title": "Plan (draft)",
+     "mode": "tab"
+    }
+   }
+  },
+  {
+   "name": "3 https link opens",
+   "fn": "safeLink",
+   "args": [
+    "https://obsidian.md"
+   ],
+   "expected": "https://obsidian.md"
+  },
+  {
+   "name": "3 javascript link is refused",
+   "fn": "safeLink",
+   "args": [
+    "javascript:alert(1)"
+   ],
+   "expected": null
+  },
+  {
+   "name": "9 a new note goes next to the current note",
+   "fn": "notePath",
+   "args": [
+    "Projects/Plan.md",
+    "Idea"
+   ],
+   "expected": "Projects/Idea.md"
+  },
+  {
+   "name": "9 a title with a path part is refused",
+   "fn": "notePath",
+   "args": [
+    "Projects/Plan.md",
+    "../Idea"
+   ],
+   "expected": null
+  },
+  {
+   "name": "Pro 1 a template outside the vault is refused",
+   "fn": "safeTemplatePath",
+   "args": [
+    "../secret"
+   ],
+   "expected": null
+  }
+ ]
+}
