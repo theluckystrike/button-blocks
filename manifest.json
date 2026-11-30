@@ -1,7 +1,7 @@
 {
 	"id": "button-blocks",
 	"name": "Button Blocks",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.13.4",
 	"description": "Run commands, open links and insert text from button code blocks, with the Buttons syntax you already use.",
 	"author": "Michael Lip",
