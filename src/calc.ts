@@ -128,6 +128,8 @@ class CalcError extends Error {}
 
 /** A result without float noise, for example 0.30000000000000004 gives 0.3. */
 export function formatNumber(v: number, decimals: number): string {
-	const d = Math.min(10, Math.max(0, Math.round(decimals)));
-	return String(Number(v.toFixed(d)));
+	const safe = Number.isFinite(decimals) ? decimals : 4;
+	const d = Math.min(10, Math.max(0, Math.round(safe)));
+	const rounded = Number(v.toFixed(d));
+	return String(Object.is(rounded, -0) ? 0 : rounded);
 }

@@ -220,11 +220,12 @@ export function notePath(sourcePath: string, title: string): string | null {
 	return noteDest(sourcePath, title)?.path ?? null;
 }
 
-/** A template path that stays in the vault: relative, no .. part, no scheme. */
+/** A template path that stays in the vault: relative, no .. part, no scheme, no control characters. */
 export function safeTemplatePath(p: string): string | null {
-	const t = p.trim().replace(/^\[\[|\]\]$/g, '');
+	const t = p.trim().replace(/^\[\[|\]\]$/g, '').trim();
 	if (!t || t.startsWith('/') || t.startsWith('\\') || /^[A-Za-z]:/.test(t) || /^[a-z][\w+.-]*:/i.test(t)) return null;
-	if (t.split(/[\\/]/).some((part) => part === '..' || part === '.')) return null;
+	if (Array.from(t).some((ch) => ch.charCodeAt(0) < 0x20 || ch.charCodeAt(0) === 0x7f)) return null;
+	if (t.split(/[\\/]/).some((part) => part === '' || part === '..' || part === '.')) return null;
 	return t.endsWith('.md') ? t : `${t}.md`;
 }
 

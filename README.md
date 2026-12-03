@@ -50,13 +50,13 @@ Pro adds template buttons, calculate buttons and a check of all buttons in the v
 
 ## Install
 
-When Button Blocks is listed in the community directory, open Settings, then Community plugins, then Browse. Search for "Button Blocks". Select Install, then Enable.
+Open Settings, then Community plugins, then Browse. Search for "Button Blocks". Select Install, then Enable.
 
 To install by hand, download `main.js`, `manifest.json` and `styles.css` from the latest release. Put the three files in `<vault>/.obsidian/plugins/button-blocks/`. Then reload Obsidian and turn on Button Blocks.
 
 Turn off the Buttons plugin first, or each block shows two buttons.
 
-The plugin works on desktop and on mobile.
+The plugin works on desktop and on mobile. It needs Obsidian 1.13.4 or newer.
 
 ## Usage
 
@@ -74,6 +74,23 @@ action - [ ] New task
 color green
 ```
 ^button-task
+````
+
+### Commands
+
+Button Blocks registers one command in the command palette.
+
+- `Button Blocks: Check buttons in vault` (Pro). Scans every Markdown note in the vault and opens a list of broken button blocks, unknown command names, missing templates and orphan inline ids.
+
+You can also run any Obsidian command from a note using a `command` button block.
+
+````
+```button
+name Open daily note
+type command
+action Daily notes: Open today's daily note
+color blue
+```
 ````
 
 ### Types
@@ -96,23 +113,27 @@ Button Blocks does not run Templater commands. A block with `templater true` sho
 
 ## Settings
 
-### Buttons
+Open Settings, then Button Blocks to adjust notices, template formats, calculation output and Pro sign in.
 
-- Show a notice after a change. Off by default.
+| Setting | Default | Description |
+| --- | --- | --- |
+| Show a notice after a change | Off | Shows a short Obsidian notice whenever a button writes to a note. |
+| Date format | `YYYY-MM-DD` | Used for `{{date}}` in template buttons. Supports Moment.js tokens YYYY, YY, MM, M, DD, D, HH, H, hh, h, mm, ss and A. |
+| Time format | `HH:mm` | Used for `{{time}}` in template buttons. |
+| Decimal places | `4` | Maximum decimal places shown by calculate buttons (0 to 10). |
+| Result text | `Result: ` | Prefix inserted before the computed value of a calculate button. |
+| Pro | Signed out | Shows your Pro status and GitHub Sponsors sign-in controls. |
 
-### Template buttons
+## NoteMods Pro
 
-- Date format. YYYY-MM-DD by default. It takes the tokens YYYY, YY, MM, M, DD, D, HH, H, hh, h, mm, ss and A, as in Moment.js.
-- Time format. HH:mm by default.
+One sponsorship activates Pro in this plugin and across every NoteMods plugin. Choose the [$29 once lifetime tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=button-blocks) or the [$9 a month tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=button-blocks) on GitHub Sponsors.
 
-### Calculate buttons
+| Plan | Price | Included |
+| --- | --- | --- |
+| Free | $0 | Command, link, text, copy, inline and chain buttons with no account required |
+| NoteMods Pro | $29 once or $9 a month | Template buttons, calculate buttons, vault check and Pro in every NoteMods plugin |
 
-- Decimal places. 4 by default.
-- Result text. "Result: " by default. It goes before the result in the note.
-
-### Pro
-
-The Pro group shows if Pro is on. The Pro sign in is below it.
+Browse more plugins on [NoteMods tools](https://notemods.com/tools/) or try the [NoteMods starter vault](https://notemods.com/starter-vault/).
 
 ## FAQ
 
@@ -151,6 +172,14 @@ After a successful check, Pro can work offline for up to 14 days. Sign out or a 
 The plugin page is [button-blocks](https://notemods.com/plugins/button-blocks/).
 
 Report bugs and ask for features in the GitHub issues of this repository. Add your Obsidian version, your device and the button block that shows the problem.
+
+Build from source with Node.js and npm.
+
+```
+npm ci
+npm run build
+npm test
+```
 
 ## Community
 

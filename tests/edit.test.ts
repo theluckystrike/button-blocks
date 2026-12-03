@@ -107,7 +107,8 @@ describe('safety helpers', () => {
 	it('keeps a template path in the vault', () => {
 		expect(safeTemplatePath('Templates/Day')).toBe('Templates/Day.md');
 		expect(safeTemplatePath('[[Templates/Day.md]]')).toBe('Templates/Day.md');
-		for (const bad of ['../secret', 'Templates/../../x', '/etc/passwd', 'C:\\x', 'file:///x', '']) expect(safeTemplatePath(bad), bad).toBeNull();
+		expect(safeTemplatePath('[[ Templates/Day ]]')).toBe('Templates/Day.md');
+		for (const bad of ['../secret', 'Templates/../../x', '/etc/passwd', 'C:\\x', 'file:///x', '', '[[   ]]', 'Templates//Day', 'Templates/\u0000x']) expect(safeTemplatePath(bad), bad).toBeNull();
 	});
 	it('formats dates with Moment.js tokens', () => {
 		const d = new Date(2026, 0, 5, 14, 7, 9);

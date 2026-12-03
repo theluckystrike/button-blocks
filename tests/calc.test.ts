@@ -40,6 +40,8 @@ describe('calculate', () => {
 	it('formats results', () => {
 		expect(formatNumber(0.1 + 0.2, 4)).toBe('0.3');
 		expect(formatNumber(2 / 3, 2)).toBe('0.67');
+		expect(formatNumber(-0.00001, 2)).toBe('0');
+		expect(formatNumber(1.23456, Number.NaN)).toBe('1.2346');
 		expect(lineNumber(['1. 5'], 1)).toBe(5);
 	});
 
