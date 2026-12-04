@@ -1,6 +1,6 @@
 {
 	"name": "button-blocks",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"private": true,
 	"description": "Run commands, open links and insert text from button code blocks, with the Buttons syntax you already use.",
 	"main": "main.js",

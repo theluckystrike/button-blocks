@@ -124,7 +124,7 @@ Open Settings, then Button Blocks to adjust notices, template formats, calculati
 | Result text | `Result: ` | Prefix inserted before the computed value of a calculate button. |
 | Pro | Signed out | Shows your Pro status and GitHub Sponsors sign-in controls. |
 
-## NoteMods Pro
+## Pro
 
 One sponsorship activates Pro in this plugin and across every NoteMods plugin. Choose the [$29 once lifetime tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=button-blocks) or the [$9 a month tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=button-blocks) on GitHub Sponsors.
 
