@@ -2,7 +2,7 @@
 
 Run commands, open links and insert text from button code blocks, with the Buttons syntax you already use.
 
-Your ```button blocks keep working, because Button Blocks reads the Buttons syntax as it is. Each button that changes a note finds its own block again before it writes. The rest of the note stays the same.
+Your fenced `button` code blocks keep working, because Button Blocks reads the Buttons syntax as it is. Each button that changes a note finds its own block again before it writes. The rest of the note stays the same.
 
 <img src="https://raw.githubusercontent.com/theluckystrike/button-blocks/HEAD/docs/button-blocks.gif" alt="Inline mood buttons add lines to a daily log, and the rest of the note stays the same" width="720">
 
@@ -63,7 +63,7 @@ The plugin works on desktop and on mobile. It needs Obsidian 1.13.4 or newer.
 ### Quick start
 
 1. Turn on Button Blocks.
-2. Open a note that has a ```button block, or add the block below.
+2. Open a note that has a fenced `button` code block, or add the block below.
 3. Switch to Reading view or Live Preview and select the button.
 
 ````
@@ -189,18 +189,14 @@ Questions, bugs or plugin ideas? Talk to me and other Obsidian users in [Zovo Ch
 
 MIT
 
-## Thirty-second quickstart
-
-1. Open Obsidian Settings, select Community plugins, and enable Button Blocks.
-2. Open the Button Blocks settings tab to review default vault options.
-3. Run the main command from the Obsidian command palette to test it on any note.
-
 ## Free and Pro comparison
 
 | Feature | Free | NoteMods Pro ($29 once or $9 monthly) |
 | --- | --- | --- |
-| Core plugin workflow | Included | Included |
-| Saved presets and Pro options | Limited | Included across all 278+ NoteMods plugins |
+| Command, link, text, copy, inline, and chain buttons | Included | Included |
+| Template buttons and calculate buttons | Not included | Included |
+| Check buttons in vault command | Not included | Included |
+| Access to all 278+ NoteMods plugins | Free tiers only | All Pro features unlocked |
 | Activation method | None needed | Instant GitHub sign-in with no license keys |
 | Obsidian Starter Vaults | [35 free Starter Vaults](https://notemods.com/starter-vault/) | [35 free Starter Vaults](https://notemods.com/starter-vault/) |
 
